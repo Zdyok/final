@@ -1,7 +1,7 @@
 NAME	= push_swap
 BONUS	= checker
 CC		= cc
-CFLAGS	= -Wall -Wextra -Werror
+CFLAGS	= -g -O0 -Wall -Wextra -Werror
 INC		= -I. -Ilibft -Ift_printf -Iget_next_line -Ichecker_bonus
 
 SRC		= main.c \
