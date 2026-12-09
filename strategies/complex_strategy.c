@@ -1,0 +1,27 @@
+#include "push_swap.h"
+
+void	complex_strategy(t_stack **a, t_stack **b, t_options *options)
+{
+	int	max_index;
+	int	max_bit;
+	int	size;
+
+	rank_stack(*a);
+	max_index = get_max_rank(*a);
+	max_bit = 0;
+	while ((max_index >> max_bit) != 0)
+	{
+		size = 0;
+		while (size <= max_index)
+		{
+			if ((((*a)->rank >> max_bit) & 1) == 0)
+				pb(a, b, options);
+			else
+				ra(a, options);
+			size++;
+		}
+		max_bit++;
+		while (*b)
+			pa(a, b, options);
+	}
+}
