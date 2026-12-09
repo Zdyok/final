@@ -1,3 +1,4 @@
+
 #include "push_swap.h"
 
 t_stack	*lst_new(int nb)

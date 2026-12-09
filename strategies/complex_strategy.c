@@ -12,13 +12,12 @@ void	complex_strategy(t_stack **a, t_stack **b, t_options *options)
 	while ((max_index >> max_bit) != 0)
 	{
 		size = 0;
-		while (size <= max_index)
+		while (size++ <= max_index)
 		{
 			if ((((*a)->rank >> max_bit) & 1) == 0)
 				pb(a, b, options);
 			else
 				ra(a, options);
-			size++;
 		}
 		max_bit++;
 		while (*b)

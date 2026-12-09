@@ -47,7 +47,7 @@ int	get_min_pos(t_stack *stack)
 
 	k = 0;
 	tmp = stack;
-	while (stack != NULL)
+	while (stack != NULL && ++k)
 	{
 		i = 0;
 		tmp2 = tmp;
@@ -58,11 +58,10 @@ int	get_min_pos(t_stack *stack)
 			tmp2 = tmp2->next;
 		}
 		if (i == 0)
-			break ;
-		k++;
+			return (k - 1);
 		stack = stack->next;
 	}
-	return (k);
+	return (0);
 }
 
 int	get_max_rank(t_stack *stack)
@@ -98,7 +97,7 @@ int	get_max_pos(t_stack *stack)
 
 	tmp = stack;
 	k = 0;
-	while (stack != NULL)
+	while (stack != NULL && ++k)
 	{
 		i = 0;
 		check = tmp;
@@ -109,9 +108,8 @@ int	get_max_pos(t_stack *stack)
 			check = check->next;
 		}
 		if (i == 0)
-			break ;
-		k++;
+			return (k - 1);
 		stack = stack->next;
 	}
-	return (k);
+	return (0);
 }

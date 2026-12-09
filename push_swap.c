@@ -18,7 +18,7 @@ static void	print_strategy(t_options *options)
 	{
 		if (options->disorder < 0.2)
 			ft_printf("[bench] strategy: Adaptive / O(n²)\n");
-		else if (options->disorder >= 0.2 && options->disorder < 0.5)
+		else if (options->disorder < 0.5)
 			ft_printf("[bench] strategy: Adaptive / O(n√n)\n");
 		else
 			ft_printf("[bench] strategy: Adaptive / O(n log n)\n");
@@ -42,7 +42,7 @@ static void	print_disorder(t_options *options)
 	decimal_part = ((int)((disorder * 10000)) % 100);
 	ft_printf("[bench] disorder: %d.", integer_part);
 	if (decimal_part < 10)
-		ft_printf("%d%d%%\n", 0, decimal_part);
+		ft_printf("0%d%%\n", decimal_part);
 	else
 		ft_printf("%d%%\n", decimal_part);
 }

@@ -2,9 +2,10 @@
 # define PUSH_SWAP_H
 
 # include <stdlib.h>
+# include <unistd.h>
+# include <limits.h>
 # include "libft.h"
 # include "ft_printf.h"
-# include <limits.h>
 
 # define OPS_LEN 11
 
@@ -28,7 +29,7 @@ typedef enum e_operations
 	RR,
 	RRA,
 	RRB,
-	RRR,
+	RRR
 }	t_operations;
 
 typedef struct s_stack

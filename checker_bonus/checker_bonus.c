@@ -1,26 +1,30 @@
 #include "push_swap_bonus.h"
 
+static void	init_ops(char *ops[11])
+{
+	ops[0] = "sa\n";
+	ops[1] = "sb\n";
+	ops[2] = "ss\n";
+	ops[3] = "pa\n";
+	ops[4] = "pb\n";
+	ops[5] = "ra\n";
+	ops[6] = "rb\n";
+	ops[7] = "rr\n";
+	ops[8] = "rra\n";
+	ops[9] = "rrb\n";
+	ops[10] = "rrr\n";
+}
+
 int	valid_operation(char *operation)
 {
-	char	*operations[11];
+	char	*ops[11];
 	int		i;
 
 	i = 0;
-	operations[0] = "sa\n";
-	operations[1] = "sb\n";
-	operations[2] = "ss\n";
-	operations[3] = "pa\n";
-	operations[4] = "pb\n";
-	operations[5] = "ra\n";
-	operations[6] = "rb\n";
-	operations[7] = "rr\n";
-	operations[8] = "rra\n";
-	operations[9] = "rrb\n";
-	operations[10] = "rrr\n";
+	init_ops(ops);
 	while (i < 11)
 	{
-		if (ft_strncmp(operation, operations[i],
-				ft_strlen(operations[i]) + 2) == 0)
+		if (ft_strncmp(operation, ops[i], ft_strlen(ops[i]) + 2) == 0)
 			return (1);
 		i++;
 	}

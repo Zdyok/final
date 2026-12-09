@@ -1,33 +1,35 @@
 #include "push_swap.h"
 
-static void	push_back_to_a(t_stack **a, t_stack **b, t_options *options)
+static void	move_max_to_top(t_stack **b, t_options *options, int pos)
 {
-	int	pos;
 	int	step;
 
+	if (pos <= lst_size(*b) / 2)
+	{
+		while (pos-- > 0)
+			rb(b, options);
+	}
+	else
+	{
+		step = lst_size(*b) - pos;
+		while (step-- > 0)
+			rrb(b, options);
+	}
+}
+
+static void	push_back_to_a(t_stack **a, t_stack **b, t_options *options)
+{
 	while (*b)
 	{
 		if ((*b)->rank == get_max_rank(*b))
 			pa(a, b, options);
 		else
-		{
-			pos = get_max_pos(*b);
-			if (pos <= lst_size(*b) / 2)
-			{
-				while (pos-- > 0)
-					rb(b, options);
-			}
-			else
-			{
-				step = lst_size(*b) - pos;
-				while (step-- > 0)
-					rrb(b, options);
-			}
-		}
+			move_max_to_top(b, options, get_max_pos(*b));
 	}
 }
 
-static void	push_chunks_to_b(t_stack **a, t_stack **b, t_options *options, int range)
+static void	push_chunks_to_b(t_stack **a, t_stack **b,
+		t_options *options, int range)
 {
 	int	i;
 
@@ -43,11 +45,8 @@ static void	push_chunks_to_b(t_stack **a, t_stack **b, t_options *options, int r
 				rb(b, options);
 			i++;
 		}
-		else if ((*a)->rank <= (i + range))
-		{
+		else if ((*a)->rank <= (i + range) && ++i)
 			pb(a, b, options);
-			i++;
-		}
 		else
 			ra(a, options);
 	}
