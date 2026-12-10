@@ -3,73 +3,105 @@
 /*                                                        :::      ::::::::   */
 /*   medium_strategy.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ykada <marvin@42.fr>                       +#+  +:+       +#+        */
+/*   By: ykada <ykada@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 16:37:26 by ykada             #+#    #+#             */
-/*   Updated: 2026/12/09 16:37:27 by ykada            ###   ########.fr       */
+/*   Created: 2026/12/04 22:38:41 by iachabi           #+#    #+#             */
+/*   Updated: 2026/12/10 17:15:46 by ykada            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	move_max_to_top(t_stack **b, t_options *options, int pos)
+static int	is_range_completed(int range, t_stack *s)
 {
-	int	step;
-
-	if (pos <= lst_size(*b) / 2)
+	if (!s)
+		return (1);
+	while (s)
 	{
-		while (pos-- > 0)
-			rb(b, options);
+		if (s->rank < range)
+			return (0);
+		s = s->next;
 	}
-	else
-	{
-		step = lst_size(*b) - pos;
-		while (step-- > 0)
-			rrb(b, options);
-	}
+	return (1);
 }
 
-static void	push_back_to_a(t_stack **a, t_stack **b, t_options *options)
+static int	first_in_range(t_stack *a, int range)
 {
+	int	index;
+
+	index = 0;
+	while (a)
+	{
+		if (a->rank < range)
+			return (index);
+		index++;
+		a = a->next;
+	}
+	return (index);
+}
+
+static int	last_in_range(t_stack *a, int range)
+{
+	int	index;
+	int	temp;
+
+	index = 0;
+	while (a)
+	{
+		if (a->rank < range)
+			temp = index;
+		index++;
+		a = a->next;
+	}
+	return (temp);
+}
+
+static void	push_to_a(t_stack **a, t_stack **b, t_options *options)
+{
+	int	stack_b_size;
+
 	while (*b)
 	{
-		if ((*b)->rank == get_max_rank(*b))
-			pa(a, b, options);
-		else
-			move_max_to_top(b, options, get_max_pos(*b));
-	}
-}
-
-static void	push_chunks_to_b(t_stack **a, t_stack **b,
-		t_options *options, int range)
-{
-	int	i;
-
-	i = 0;
-	while (*a)
-	{
-		if ((*a)->rank < i)
+		stack_b_size = lst_size(*b) - 1;
+		if (stack_b_size / 2 >= get_max_pos(*b))
 		{
-			pb(a, b, options);
-			if (*a != NULL && (*a)->rank > (i + range))
-				rr(a, b, options);
-			else
+			while (((*b)->rank != stack_b_size))
 				rb(b, options);
-			i++;
 		}
-		else if ((*a)->rank <= (i + range) && ++i)
-			pb(a, b, options);
 		else
-			ra(a, options);
+		{
+			while (((*b)->rank != stack_b_size))
+				rrb(b, options);
+		}
+		pa(a, b, options);
 	}
 }
 
 void	medium_strategy(t_stack **a, t_stack **b, t_options *options)
 {
 	int	range;
+	int	range_copy;
 
+	range = ft_sqrt(lst_size(*a)) * 2;
+	range_copy = range;
 	rank_stack(*a);
-	range = ((ft_sqrt(lst_size(*a)) * 7) / 5);
-	push_chunks_to_b(a, b, options, range);
-	push_back_to_a(a, b, options);
+	while (*a)
+	{
+		if (first_in_range(*a, range) < lst_size(*a) - last_in_range(*a, range))
+		{
+			while (!((*a)->rank < range))
+				ra(a, options);
+		}
+		else
+		{
+			while (!((*a)->rank < range))
+				rra(a, options);
+		}
+		pb(a, b, options);
+		if ((*b)->rank < range - (range_copy / 2))
+			rb(b, options);
+		if (is_range_completed(range, *a))
+			range += range_copy;
+	}
+	push_to_a(a, b, options);
 }

@@ -319,17 +319,10 @@ bonus part.
 -   The Push_swap project subject --- requirements, allowed operations,
     strategy targets, and checker behavior.
 -   [Radix Sort](https://www.geeksforgeeks.org/dsa/radix-sort/)
--   
 
 ### AI usage
 
 AI tools were used **only to look up technical information quickly**,
 such as explanations and references related to algorithms and
 complexity. AI was not used to generate the project's source code or
-implement its core functionality. Any information consulted was reviewed
-by the contributors.
-
-## Authors
-
--   **ykada**
--   **iachabi**
+implement its core functionality.
