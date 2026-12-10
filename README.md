@@ -293,11 +293,11 @@ bonus part.
   -----------------------------------------------------------------------
   Contributor                         Main responsibilities
   ----------------------------------- -----------------------------------
-  **ykada**                           Implementation of the stack
+  **iachabi**                           Implementation of the stack
                                       operations (moves) and the sorting
                                       strategies/algorithms.
 
-  **iachabi**                         Parsing implementation and
+  **ykada**                         Parsing implementation and
                                       benchmark (`--bench`)
                                       functionality.
 
@@ -318,6 +318,8 @@ bonus part.
     structures and algorithms.
 -   The Push_swap project subject --- requirements, allowed operations,
     strategy targets, and checker behavior.
+-   [Radix Sort](https://www.geeksforgeeks.org/dsa/radix-sort/)
+-   
 
 ### AI usage
 
